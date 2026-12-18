@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Pinki · SBERT game recommender · Kamryn Tate</title>
+<meta name="description" content="Describe the game you're in the mood for and a sentence-transformer model, running entirely in your browser, finds the closest matches out of 1,098 games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<header class="top">
+  <a class="brand" href="https://kamryntate.com">Kamryn Tate<span>*</span></a>
+  <span class="tag">SBERT · MINILM · 384-D</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pinki" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="112" height="112">
+        <path d="M22 50 L28 14 L52 36 Z" fill="#FFB8C8" stroke="#15134F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M98 50 L92 14 L68 36 Z" fill="#FFB8C8" stroke="#15134F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M30 26 L34 40 L44 36 Z M90 26 L86 40 L76 36 Z" fill="#FF8A3D"/>
+        <ellipse cx="60" cy="68" rx="44" ry="38" fill="#FFB8C8" stroke="#15134F" stroke-width="4"/>
+        <g class="eyes"><ellipse cx="44" cy="64" rx="6" ry="8" fill="#15134F"/><ellipse cx="76" cy="64" rx="6" ry="8" fill="#15134F"/>
+        <circle cx="46" cy="61" r="2.2" fill="#FFF4E6"/><circle cx="78" cy="61" r="2.2" fill="#FFF4E6"/></g>
+        <path d="M56 76 L64 76 L60 81 Z" fill="#D63A3A"/>
+        <path d="M60 81 Q54 88 49 84 M60 81 Q66 88 71 84" fill="none" stroke="#15134F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 74 L34 76 M20 84 L34 80 M100 74 L86 76 M100 84 L86 80" stroke="#15134F" stroke-width="3" stroke-linecap="round"/>
+        <rect x="28" y="96" width="64" height="14" rx="7" fill="#4A3BE3" stroke="#15134F" stroke-width="3"/>
+        <circle cx="42" cy="103" r="3" fill="#FFC857"/><rect x="66" y="100" width="14" height="6" rx="3" fill="#FFC857"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">A GAME RECOMMENDER, NOW PLAYABLE</p>
+      <h1>What are you in the mood to <em>play?</em></h1>
+      <p class="bubble" id="pinki-says">Hi, I'm Pinki! Tell me the game vibe you're feeling today, in your own words. No tags or filters, I read for meaning.</p>
+    </div>
+  </section>
+
+  <form class="ask" id="ask" autocomplete="off">
+    <label for="q" class="sr">Describe the game you want</label>
+    <input id="q" name="q" type="text" maxlength="200" placeholder="e.g. a spooky story where my choices matter">
+    <button type="submit" id="go">Find my game</button>
+  </form>
+  <div class="chips" id="chips" aria-label="Try a vibe"></div>
+
+  <div class="loader" id="loader" hidden>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="loader-text">Waking Pinki up…</p>
+  </div>
+
+  <section class="results" id="results" aria-live="polite"></section>
+  <div class="more-row"><button class="ghost" id="more" hidden>Show 3 more</button></div>
+
+  <section class="hood" id="hood">
+    <h2>Under the hood</h2>
+    <p class="hood-sub">The same pipeline as the original Flask + React app, moved into your browser. Nothing you type leaves this page.</p>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Extract</b><p>Three public datasets (games.csv, games-features-edit.csv, merged_data.csv) joined on title: <strong id="stat-games">1,098</strong> games.</p></li>
+      <li><span class="n">02</span><b>Transform</b><p>Each game summary embedded ahead of time with <code>all-MiniLM-L6-v2</code> into a 384-d vector, then shrunk to int8 (416 KB).</p></li>
+      <li><span class="n">03</span><b>Load</b><p>Your query runs through the same model, here, via ONNX Runtime in WebAssembly.</p>
+        <div class="vec" id="vec" aria-label="First dimensions of your query vector"></div><p class="mono" id="vec-note">your query vector shows up here</p></li>
+      <li><span class="n">04</span><b>Similarity search</b><p>Cosine similarity against every game, top matches served as cards.</p><p class="mono" id="timing">—</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <strong>Kamryn Tate</strong> (data engineer) and <strong>Richard Brobbey</strong> (full-stack). Game data from public Backloggd and Steam datasets.</p>
+  <p><a href="https://github.com/kamrynt/NLP-GameRecs">View the code ↗</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

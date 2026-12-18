@@ -1,0 +1,14 @@
+{
+  "name": "game-recommender-playable",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "python3 scripts/build_games.py",
+    "embed": "node scripts/embed_games.mjs",
+    "build": "node scripts/build_site.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "esbuild": "^0.25.0"
+  }
+}
