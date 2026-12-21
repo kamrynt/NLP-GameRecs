@@ -24,4 +24,13 @@ npm run build    # writes the static site to ../docs
 Serve `docs/` from any static host. On GitHub Pages, set the source to `main` and `/docs`.
 To try it locally: `python3 -m http.server -d ../docs`.
 
+**Does it work?** `eval/evaluate.py` hides a game's title and searches with its Steam store description, text
+the recommender has never indexed. On 327 games, the right one lands in the top 3 for 58% of queries. Plain
+TF-IDF keyword search gets 69%, and combining the two gets 70%. On the 178 descriptions that share little wording
+with the indexed summary, the scores are 30%, 43% and 46%. Full numbers are in `eval/results.json`. The site still
+ranks with SBERT alone; the combined ranking is the next improvement to make.
+
+This is a stand-in for real use: store descriptions are longer and name more characters and places than a
+player's request would, which favours keyword search. The gap shrinks but holds when those names are removed.
+
 Built by Kamryn Tate (data engineer) and Richard Brobbey (full-stack).
