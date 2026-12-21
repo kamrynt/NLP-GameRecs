@@ -1,0 +1,104 @@
+{
+  "catalogue": 1098,
+  "queries": 327,
+  "reworded_queries": 178,
+  "SBERT (this project) / all": {
+    "hit@1": 0.502,
+    "hit@3": 0.584,
+    "hit@5": 0.612,
+    "hit@10": 0.667,
+    "mrr": 0.562
+  },
+  "SBERT (this project) / reworded": {
+    "hit@1": 0.191,
+    "hit@3": 0.303,
+    "hit@5": 0.343,
+    "hit@10": 0.427,
+    "mrr": 0.276
+  },
+  "SBERT (this project) / reworded, no names": {
+    "hit@1": 0.14,
+    "hit@3": 0.213,
+    "hit@5": 0.242,
+    "hit@10": 0.287,
+    "mrr": 0.2
+  },
+  "TF-IDF keyword search / all": {
+    "hit@1": 0.651,
+    "hit@3": 0.691,
+    "hit@5": 0.713,
+    "hit@10": 0.755,
+    "mrr": 0.684
+  },
+  "TF-IDF keyword search / reworded": {
+    "hit@1": 0.365,
+    "hit@3": 0.433,
+    "hit@5": 0.472,
+    "hit@10": 0.551,
+    "mrr": 0.423
+  },
+  "TF-IDF keyword search / reworded, no names": {
+    "hit@1": 0.23,
+    "hit@3": 0.298,
+    "hit@5": 0.337,
+    "hit@10": 0.388,
+    "mrr": 0.283
+  },
+  "Both combined (RRF) / all": {
+    "hit@1": 0.59,
+    "hit@3": 0.703,
+    "hit@5": 0.734,
+    "hit@10": 0.777,
+    "mrr": 0.654
+  },
+  "Both combined (RRF) / reworded": {
+    "hit@1": 0.298,
+    "hit@3": 0.461,
+    "hit@5": 0.511,
+    "hit@10": 0.59,
+    "mrr": 0.396
+  },
+  "Both combined (RRF) / reworded, no names": {
+    "hit@1": 0.225,
+    "hit@3": 0.315,
+    "hit@5": 0.348,
+    "hit@10": 0.421,
+    "mrr": 0.29
+  },
+  "hit@3 gain over SBERT: TF-IDF keyword search / reworded": {
+    "gain": 0.129,
+    "ci95": [
+      0.051,
+      0.208
+    ]
+  },
+  "hit@3 gain over SBERT: Both combined (RRF) / reworded": {
+    "gain": 0.157,
+    "ci95": [
+      0.096,
+      0.219
+    ]
+  },
+  "hit@3 gain over SBERT: TF-IDF keyword search / reworded, no names": {
+    "gain": 0.084,
+    "ci95": [
+      0.028,
+      0.146
+    ]
+  },
+  "hit@3 gain over SBERT: Both combined (RRF) / reworded, no names": {
+    "gain": 0.101,
+    "ci95": [
+      0.051,
+      0.157
+    ]
+  },
+  "original_app_rows": 1532,
+  "original_app_unique": 1098,
+  "original_app_top3_with_repeat": 0.468,
+  "coverage": {
+    "price": 0.303,
+    "metacritic": 0.098,
+    "genre": 0.997
+  }
+}
